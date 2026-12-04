@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PhET 化学 HTML5 交互仿真实验室 (全42个化学实验完整复刻版)</title>
+  <meta name="description" content="Interactive HTML5 Chemistry &amp; Physics simulation laboratory featuring all 42 PhET classic experiments across 7 categories (Atomic, Molecules, Reactions, States, Solutions, Electrostatics &amp; Waves, Quantum) for Cambridge IGCSE and university learners." />
+  <link rel="canonical" href="https://phet.igcse.xyz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PhET Chemistry HTML5 Interactive Lab — 42 Classic Simulations" />
+  <meta property="og:description" content="Explore 42 interactive HTML5 chemistry and quantum physics simulations covering atomic structure, VSEPR, stoichiometry, thermodynamics, acid-base equilibria, and solid band structure." />
+  <meta property="og:url" content="https://phet.igcse.xyz/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "PhET Chemistry HTML5 Interactive Lab (42 Simulations)",
+    "alternateName": "PhET 化学 HTML5 仿真实验全集",
+    "description": "Complete suite of 42 interactive HTML5 chemistry and physics simulations across 7 categories for Cambridge IGCSE and introductory university science education.",
+    "url": "https://phet.igcse.xyz/",
+    "inLanguage": ["zh-CN", "en"],
+    "educationalLevel": ["IGCSE", "High School", "Undergraduate"],
+    "learningResourceType": "Interactive Simulation",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "Organization",
+      "name": "Cambridge IGCSE Science Ecosystem",
+      "url": "https://www.igcse.xyz/"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <!-- Cambridge IGCSE Science Ecosystem Nav -->
   <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
@@ -17,11 +42,11 @@
       <div class="brand-logo">Chem</div>
       <div class="brand-title">
         <h1>
-          PhET 化学 HTML5 仿真实验全集
-          <span class="brand-badge">42 Sims 完整交互版</span>
+          <span id="brand-heading-text">PhET 化学 HTML5 仿真实验全集</span>
+          <span id="brand-badge-text" class="brand-badge">42 Sims 完整交互版</span>
         </h1>
         <p>
-          完整复刻自科罗拉多大学博尔德分校
+          <span id="brand-subtitle-prefix">完整复刻自科罗拉多大学博尔德分校</span>
           <a href="https://phet.colorado.edu/en/simulations/filter?subjects=chemistry&type=html" target="_blank" rel="noopener noreferrer">
             PhET Interactive Simulations (Chemistry · HTML5)
           </a>
@@ -38,6 +63,11 @@
         <button type="button" class="theme-btn" data-theme-choice="paper" aria-pressed="false">纸笔</button>
         <button type="button" class="theme-btn" data-theme-choice="observatory" aria-pressed="false">观测台</button>
       </div>
+      <button id="lang-toggle-btn" class="lang-toggle-btn" type="button" aria-label="Switch language EN / 中文">
+        <span class="lang-opt" data-lang-opt="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt active" data-lang-opt="zh">中文</span>
+      </button>
     </div>
   </header>
 
@@ -55,14 +85,14 @@
 
   <section class="filter-bar">
     <div class="category-tabs">
-      <button class="cat-btn active" data-cat="all">全部化学实验 <span class="cat-count">42</span></button>
-      <button class="cat-btn" data-cat="atomic">原子与核化学 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="molecules">分子结构与成键 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="reactions">化学反应与计量 <span class="cat-count">2</span></button>
-      <button class="cat-btn" data-cat="states">物质状态与热力学 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="solutions">溶液、酸碱与光度 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="electro-wave">静电与波动基础 <span class="cat-count">4</span></button>
-      <button class="cat-btn" data-cat="quantum">量子化学与固体能带 <span class="cat-count">8</span></button>
+      <button class="cat-btn active" data-cat="all"><span class="cat-label">全部化学实验</span> <span class="cat-count">42</span></button>
+      <button class="cat-btn" data-cat="atomic"><span class="cat-label">原子与核化学</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="molecules"><span class="cat-label">分子结构与成键</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="reactions"><span class="cat-label">化学反应与计量</span> <span class="cat-count">2</span></button>
+      <button class="cat-btn" data-cat="states"><span class="cat-label">物质状态与热力学</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="solutions"><span class="cat-label">溶液、酸碱与光度</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="electro-wave"><span class="cat-label">静电与波动基础</span> <span class="cat-count">4</span></button>
+      <button class="cat-btn" data-cat="quantum"><span class="cat-label">量子化学与固体能带</span> <span class="cat-count">8</span></button>
     </div>
     <div id="visible-sim-count" style="font-size: 0.85rem; color: var(--text-muted);">
       显示 42 / 42 个化学仿真实验
@@ -110,15 +140,15 @@
       <aside class="ws-side-panel">
         <div class="panel-section">
           <div class="panel-section-title">
-            <span>实验参数控制面板</span>
-            <span>Interactive Controls</span>
+            <span id="panel-controls-title">实验参数控制面板</span>
+            <span id="panel-controls-sub">Interactive Controls</span>
           </div>
           <div id="sim-controls-container"></div>
         </div>
 
         <div class="panel-section">
           <div class="panel-section-title">
-            <span>核心物理化学方程与原理</span>
+            <span id="panel-formula-title">核心物理化学方程与原理</span>
           </div>
           <div id="ws-formula-box" class="formula-card"></div>
           <p id="ws-summary-box" class="pedagogy-notes"></p>

@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PhET 化学 HTML5 交互仿真实验室 (全42个化学实验完整复刻版)</title>
+  <meta name="description" content="Interactive HTML5 Chemistry &amp; Physics simulation laboratory featuring all 42 PhET classic experiments across 7 categories (Atomic, Molecules, Reactions, States, Solutions, Electrostatics &amp; Waves, Quantum) for Cambridge IGCSE and university learners." />
+  <link rel="canonical" href="https://phet.igcse.xyz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PhET Chemistry HTML5 Interactive Lab — 42 Classic Simulations" />
+  <meta property="og:description" content="Explore 42 interactive HTML5 chemistry and quantum physics simulations covering atomic structure, VSEPR, stoichiometry, thermodynamics, acid-base equilibria, and solid band structure." />
+  <meta property="og:url" content="https://phet.igcse.xyz/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "PhET Chemistry HTML5 Interactive Lab (42 Simulations)",
+    "alternateName": "PhET 化学 HTML5 仿真实验全集",
+    "description": "Complete suite of 42 interactive HTML5 chemistry and physics simulations across 7 categories for Cambridge IGCSE and introductory university science education.",
+    "url": "https://phet.igcse.xyz/",
+    "inLanguage": ["zh-CN", "en"],
+    "educationalLevel": ["IGCSE", "High School", "Undergraduate"],
+    "learningResourceType": "Interactive Simulation",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "Organization",
+      "name": "Cambridge IGCSE Science Ecosystem",
+      "url": "https://www.igcse.xyz/"
+    }
+  }
+  </script>
   <style>
 :root {
   --bg-dark: #0b1020;
@@ -23,6 +48,63 @@
   --radius-lg: 14px;
   --radius-md: 10px;
   --shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="lab"] {
+  color-scheme: light;
+  --bg-dark: #f2f6f7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f2f8f8;
+  --bg-panel: #f7faf9;
+  --border-color: #dce7e6;
+  --text-main: #17343b;
+  --text-muted: #667d80;
+  --accent-blue: #087e8b;
+  --accent-indigo: #356e9b;
+  --accent-emerald: #18866b;
+  --accent-amber: #b87516;
+  --accent-rose: #c64e59;
+  --accent-purple: #7257a6;
+  --phet-gold: #a96d13;
+  --shadow-lg: 0 18px 42px -24px rgba(28, 67, 70, 0.34);
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg-dark: #f4efe4;
+  --bg-card: #fffaf0;
+  --bg-card-hover: #f9f1e1;
+  --bg-panel: #f8f1e4;
+  --border-color: #dfd2bc;
+  --text-main: #3c3328;
+  --text-muted: #7e705e;
+  --accent-blue: #a94f38;
+  --accent-indigo: #735c83;
+  --accent-emerald: #4e765b;
+  --accent-amber: #a96b19;
+  --accent-rose: #b34d4b;
+  --accent-purple: #735c83;
+  --phet-gold: #99611b;
+  --shadow-lg: 0 18px 42px -24px rgba(88, 62, 35, 0.3);
+}
+
+:root[data-theme="observatory"] {
+  color-scheme: dark;
+  --bg-dark: #101723;
+  --bg-card: #192434;
+  --bg-card-hover: #223247;
+  --bg-panel: #141e2b;
+  --border-color: #30445b;
+  --text-main: #e8f0f7;
+  --text-muted: #9badbd;
+  --accent-blue: #73c8d2;
+  --accent-indigo: #9c9ae8;
+  --accent-emerald: #73c6a2;
+  --accent-amber: #e7bb71;
+  --accent-rose: #eb8d9b;
+  --accent-purple: #c1a0ed;
+  --phet-gold: #f0cb82;
+  --shadow-lg: 0 16px 40px -18px rgba(1, 8, 15, 0.68);
 }
 
 * {
@@ -145,6 +227,41 @@ body {
   color: var(--text-muted);
   font-size: 0.9rem;
   pointer-events: none;
+}
+
+.lang-toggle-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.lang-toggle-btn .lang-opt {
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.lang-toggle-btn .lang-opt.active {
+  color: var(--accent-blue);
+}
+
+.lang-toggle-btn .lang-sep {
+  color: var(--border-color);
 }
 
 .filter-bar {
@@ -709,25 +826,507 @@ select.sim-select {
 
 .pedagogy-notes {
   font-size: 0.83rem;
-  color: #cbd5e1;
+  color: var(--text-muted);
   line-height: 1.55;
 }
 
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.top-header {
+  top: 52px;
+  padding: 16px max(24px, calc((100vw - 1440px) / 2));
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  border-color: var(--border-color);
+  box-shadow: 0 8px 28px -24px var(--text-main);
+}
+
+.brand-logo {
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--accent-blue), var(--accent-indigo));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-blue) 25%, transparent);
+}
+
+.brand-title h1 {
+  font-size: 1.12rem;
+}
+
+.brand-badge {
+  background: color-mix(in srgb, var(--accent-blue) 12%, var(--bg-card));
+  color: var(--accent-blue);
+  border-color: color-mix(in srgb, var(--accent-blue) 28%, transparent);
+}
+
+.brand-title a {
+  color: var(--accent-blue);
+}
+
+.header-controls {
+  gap: 10px;
+}
+
+.search-box {
+  min-width: min(340px, 36vw);
+}
+
+.search-box input {
+  background: var(--bg-panel);
+  border-color: var(--border-color);
+  color: var(--text-main);
+  min-height: 42px;
+  padding-left: 38px;
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.search-box input:focus-visible,
+.theme-btn:focus-visible,
+.cat-btn:focus-visible,
+.sim-card:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent-blue) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.search-icon {
+  left: 14px;
+  font-size: 1.25rem;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-panel);
+}
+
+.theme-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 11px;
+  color: var(--text-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.theme-btn:hover {
+  color: var(--text-main);
+}
+
+.theme-btn.active {
+  color: var(--bg-card);
+  background: var(--text-main);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--text-main) 16%, transparent);
+}
+
+.welcome-band {
+  max-width: 1440px;
+  margin: 26px auto 12px;
+  padding: 30px 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--accent-blue) 18%, transparent), transparent 38%),
+    linear-gradient(120deg, var(--bg-card), var(--bg-panel));
+  box-shadow: var(--shadow-lg);
+}
+
+.welcome-copy .eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent-blue);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.welcome-copy h2 {
+  color: var(--text-main);
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.welcome-copy p {
+  margin-top: 9px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.welcome-stat {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 24%, var(--border-color));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-blue) 8%, var(--bg-card));
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.welcome-stat strong {
+  color: var(--accent-blue);
+  font-size: 2.15rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.filter-bar {
+  max-width: 1440px;
+  margin-top: 18px;
+  padding: 0 28px;
+}
+
+#visible-sim-count {
+  color: var(--text-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+.cat-btn {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cat-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+  border-color: color-mix(in srgb, var(--accent-blue) 45%, var(--border-color));
+}
+
+.cat-btn.active {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-card);
+  box-shadow: none;
+}
+
+.cat-count {
+  background: color-mix(in srgb, var(--text-main) 12%, transparent);
+}
+
+.catalog-container {
+  padding-top: 14px;
+}
+
+.sim-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.sim-card {
+  min-height: 248px;
+  padding: 20px;
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 5px 18px -16px var(--text-main);
+}
+
+.sim-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(var(--accent-blue), var(--accent-indigo));
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.sim-card:hover,
+.sim-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent-blue) 55%, var(--border-color));
+  box-shadow: var(--shadow-lg);
+}
+
+.sim-card:hover::before,
+.sim-card:focus-visible::before {
+  opacity: 1;
+}
+
+.sim-num {
+  color: var(--accent-blue);
+  background: color-mix(in srgb, var(--accent-blue) 10%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-blue) 25%, transparent);
+}
+
+.sim-badge {
+  color: var(--accent-emerald);
+  background: color-mix(in srgb, var(--accent-emerald) 11%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-emerald) 24%, transparent);
+}
+
+.sim-badge.new-sim {
+  color: var(--accent-rose);
+  background: color-mix(in srgb, var(--accent-rose) 10%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-rose) 23%, transparent);
+}
+
+.sim-title-zh {
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.sim-title-en,
+.sim-cat-tag {
+  color: var(--text-muted);
+}
+
+.sim-formula-box {
+  color: var(--accent-indigo);
+  background: var(--bg-panel);
+  border-color: var(--border-color);
+  border-radius: 9px;
+}
+
+.sim-summary {
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.sim-card-footer {
+  border-color: var(--border-color);
+}
+
+.sim-launch-btn {
+  color: var(--accent-blue);
+  background: color-mix(in srgb, var(--accent-blue) 10%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent-blue) 28%, var(--border-color));
+}
+
+.sim-card:hover .sim-launch-btn {
+  color: var(--bg-card);
+  background: var(--accent-blue);
+}
+
+.workspace-overlay {
+  background: color-mix(in srgb, var(--bg-dark) 96%, transparent);
+}
+
+.ws-header,
+.ws-bottom-bar,
+.ws-side-panel,
+.panel-section,
+.readout-pill,
+.ctrl-action-btn,
+.ws-nav-btn,
+.ws-back-btn,
+.ws-mode-btn,
+select.sim-select {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.ws-header,
+.panel-section {
+  background-color: var(--bg-panel);
+}
+
+.ws-sim-titles p,
+.readout-label {
+  color: var(--text-muted);
+}
+
+.panel-section-title,
+.readout-val {
+  color: var(--accent-blue);
+}
+
+.formula-card {
+  color: var(--accent-indigo);
+  background: color-mix(in srgb, var(--accent-indigo) 10%, var(--bg-card));
+  border-left-color: var(--accent-indigo);
+}
+
+.canvas-wrapper {
+  background: #090d18;
+  border-color: var(--border-color);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+}
+
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  .top-header {
+    top: 0;
+    padding: 14px 16px;
+  }
+
+  .brand-wrap {
+    align-items: flex-start;
+  }
+
+  .brand-title h1 {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    margin-top: 5px;
+  }
+
+  .brand-title p {
+    max-width: 58ch;
+    margin-top: 4px;
+  }
+
+  .header-controls {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .theme-switcher {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .theme-btn {
+    flex: 1;
+  }
+
+  .welcome-band {
+    margin: 18px 16px 10px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .welcome-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .welcome-stat strong {
+    font-size: 1.8rem;
+  }
+
+  .filter-bar {
+    margin: 16px auto 8px;
+    padding: 0 16px;
+  }
+
+  .category-tabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .cat-btn {
+    flex: 0 0 auto;
+  }
+
+  .catalog-container {
+    padding: 10px 16px 36px;
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ws-header {
+    padding: 10px 14px;
+  }
+
+  .ws-nav-actions {
+    flex-wrap: wrap;
+  }
+
+  .ws-body {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .welcome-band {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .welcome-stat {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .sim-card-top {
+    flex-direction: column;
+  }
+
+  .sim-badges {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
   </style>
+  <!-- Cambridge IGCSE Science Ecosystem Nav -->
   <script src="https://www.igcse.xyz/ecosystem-nav.js" defer></script>
 </head>
 <body>
+  <!-- Ecosystem Navigation (PhET slot) -->
   <igcse-nav active="phet" sticky></igcse-nav>
+
   <header class="top-header">
     <div class="brand-wrap">
       <div class="brand-logo">Chem</div>
       <div class="brand-title">
         <h1>
-          PhET 化学 HTML5 仿真实验全集
-          <span class="brand-badge">42 Sims 完整交互版</span>
+          <span id="brand-heading-text">PhET 化学 HTML5 仿真实验全集</span>
+          <span id="brand-badge-text" class="brand-badge">42 Sims 完整交互版</span>
         </h1>
         <p>
-          完整复刻自科罗拉多大学博尔德分校
+          <span id="brand-subtitle-prefix">完整复刻自科罗拉多大学博尔德分校</span>
           <a href="https://phet.colorado.edu/en/simulations/filter?subjects=chemistry&type=html" target="_blank" rel="noopener noreferrer">
             PhET Interactive Simulations (Chemistry · HTML5)
           </a>
@@ -736,22 +1335,44 @@ select.sim-select {
     </div>
     <div class="header-controls">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="sim-search-input" placeholder="搜索中英文实验名称、公式或原理 (如: pH, VSEPR, 卢瑟福, 能带)..." />
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="sim-search-input" aria-label="搜索化学实验" placeholder="搜索实验、公式或原理…" />
       </div>
+      <div class="theme-switcher" role="group" aria-label="选择界面风格">
+        <button type="button" class="theme-btn active" data-theme-choice="lab" aria-pressed="true">实验室</button>
+        <button type="button" class="theme-btn" data-theme-choice="paper" aria-pressed="false">纸笔</button>
+        <button type="button" class="theme-btn" data-theme-choice="observatory" aria-pressed="false">观测台</button>
+      </div>
+      <button id="lang-toggle-btn" class="lang-toggle-btn" type="button" aria-label="Switch language EN / 中文">
+        <span class="lang-opt" data-lang-opt="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt active" data-lang-opt="zh">中文</span>
+      </button>
     </div>
   </header>
 
+  <section class="welcome-band" aria-labelledby="welcome-title">
+    <div class="welcome-copy">
+      <span class="eyebrow">PHET CHEMISTRY · INTERACTIVE LAB</span>
+      <h2 id="welcome-title">把好奇心，变成一次实验。</h2>
+      <p>从原子结构到量子能带，动手探索化学背后的规律。</p>
+    </div>
+    <div class="welcome-stat" aria-label="42 个交互式实验">
+      <strong>42</strong>
+      <span>个交互实验</span>
+    </div>
+  </section>
+
   <section class="filter-bar">
     <div class="category-tabs">
-      <button class="cat-btn active" data-cat="all">全部化学实验 <span class="cat-count">42</span></button>
-      <button class="cat-btn" data-cat="atomic">原子与核化学 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="molecules">分子结构与成键 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="reactions">化学反应与计量 <span class="cat-count">2</span></button>
-      <button class="cat-btn" data-cat="states">物质状态与热力学 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="solutions">溶液、酸碱与光度 <span class="cat-count">7</span></button>
-      <button class="cat-btn" data-cat="electro-wave">静电与波动基础 <span class="cat-count">4</span></button>
-      <button class="cat-btn" data-cat="quantum">量子化学与固体能带 <span class="cat-count">8</span></button>
+      <button class="cat-btn active" data-cat="all"><span class="cat-label">全部化学实验</span> <span class="cat-count">42</span></button>
+      <button class="cat-btn" data-cat="atomic"><span class="cat-label">原子与核化学</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="molecules"><span class="cat-label">分子结构与成键</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="reactions"><span class="cat-label">化学反应与计量</span> <span class="cat-count">2</span></button>
+      <button class="cat-btn" data-cat="states"><span class="cat-label">物质状态与热力学</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="solutions"><span class="cat-label">溶液、酸碱与光度</span> <span class="cat-count">7</span></button>
+      <button class="cat-btn" data-cat="electro-wave"><span class="cat-label">静电与波动基础</span> <span class="cat-count">4</span></button>
+      <button class="cat-btn" data-cat="quantum"><span class="cat-label">量子化学与固体能带</span> <span class="cat-count">8</span></button>
     </div>
     <div id="visible-sim-count" style="font-size: 0.85rem; color: var(--text-muted);">
       显示 42 / 42 个化学仿真实验
@@ -799,15 +1420,15 @@ select.sim-select {
       <aside class="ws-side-panel">
         <div class="panel-section">
           <div class="panel-section-title">
-            <span>实验参数控制面板</span>
-            <span>Interactive Controls</span>
+            <span id="panel-controls-title">实验参数控制面板</span>
+            <span id="panel-controls-sub">Interactive Controls</span>
           </div>
           <div id="sim-controls-container"></div>
         </div>
 
         <div class="panel-section">
           <div class="panel-section-title">
-            <span>核心物理化学方程与原理</span>
+            <span id="panel-formula-title">核心物理化学方程与原理</span>
           </div>
           <div id="ws-formula-box" class="formula-card"></div>
           <p id="ws-summary-box" class="pedagogy-notes"></p>
@@ -23443,11 +24064,150 @@ window.PHET_CATALOG = [
 /**
  * PhET Chemistry HTML5 Interactive Simulation Engine
  * High-DPR Canvas 2D + Clamped dt + Two-way Parameter Controls + Pointer Events
+ * + URL Deep-Link (?sim= / #sim=) + EN/中文 Shell I18N
  */
 (function() {
   const LOGICAL_WIDTH = 900;
   const LOGICAL_HEIGHT = 540;
+  const LANG_STORAGE_KEY = 'phet_lang';
 
+  const SHELL_I18N = {
+    zh: {
+      htmlLang: 'zh-CN',
+      pageTitle: 'PhET 化学 HTML5 交互仿真实验室 (全42个化学实验完整复刻版)',
+      brandHeading: 'PhET 化学 HTML5 仿真实验全集',
+      brandBadge: '42 Sims 完整交互版',
+      brandSubtitlePrefix: '完整复刻自科罗拉多大学博尔德分校',
+      searchPlaceholder: '搜索中英文实验名称、公式或原理 (如: pH, VSEPR, 卢瑟福, 能带)...',
+      categories: {
+        all: '全部化学实验',
+        atomic: '原子与核化学',
+        molecules: '分子结构与成键',
+        reactions: '化学反应与计量',
+        states: '物质状态与热力学',
+        solutions: '溶液、酸碱与光度',
+        'electro-wave': '静电与波动基础',
+        quantum: '量子化学与固体能带'
+      },
+      visibleCount: (shown, total) => `显示 ${shown} / ${total} 个化学仿真实验`,
+      launchBtn: '进入实验 →',
+      backBtn: (total) => `← 返回实验大厅 (${total})`,
+      prevBtn: '◀ 上一个实验',
+      nextBtn: '下一个实验 ▶',
+      phetLink: 'PhET 原版主页 ↗',
+      pauseBtn: '⏸ 暂停',
+      playBtn: '▶ 播放',
+      stepBtn: '⏭ 单步帧',
+      resetBtn: '↺ 重置实验',
+      panelControlsTitle: '实验参数控制面板',
+      panelControlsSub: 'Interactive Controls',
+      panelFormulaTitle: '核心物理化学方程与原理'
+    },
+    en: {
+      htmlLang: 'en',
+      pageTitle: 'PhET Chemistry HTML5 Interactive Lab (All 42 Classic Simulations)',
+      brandHeading: 'PhET Chemistry HTML5 Interactive Lab',
+      brandBadge: '42 Interactive Sims',
+      brandSubtitlePrefix: 'Complete HTML5 interactive suite inspired by CU Boulder',
+      searchPlaceholder: 'Search simulations by name, formula, or topic (e.g. pH, VSEPR, Rutherford, Band)...',
+      categories: {
+        all: 'All Simulations',
+        atomic: 'Atomic & Nuclear',
+        molecules: 'Molecules & Bonding',
+        reactions: 'Reactions & Stoichiometry',
+        states: 'States & Thermodynamics',
+        solutions: 'Solutions, Acids & Optics',
+        'electro-wave': 'Electrostatics & Waves',
+        quantum: 'Quantum & Band Structure'
+      },
+      visibleCount: (shown, total) => `Showing ${shown} / ${total} Chemistry Simulations`,
+      launchBtn: 'Launch Sim →',
+      backBtn: (total) => `← Back to All Labs (${total})`,
+      prevBtn: '◀ Previous',
+      nextBtn: 'Next ▶',
+      phetLink: 'PhET Official ↗',
+      pauseBtn: '⏸ Pause',
+      playBtn: '▶ Play',
+      stepBtn: '⏭ Step',
+      resetBtn: '↺ Reset',
+      panelControlsTitle: 'Simulation Controls',
+      panelControlsSub: 'Real-time Parameters',
+      panelFormulaTitle: 'Key Equations & Principles'
+    }
+  };
+
+  /**
+   * Parse `?sim=<id>` or `#sim=<id>` and validate against the catalog.
+   */
+  function resolveDeepLinkSimId(searchStr, hashStr, catalog) {
+    const list = Array.isArray(catalog) ? catalog : (window.PHET_CATALOG || []);
+    let candidate = null;
+
+    try {
+      const params = new URLSearchParams(searchStr || '');
+      const fromQuery = params.get('sim');
+      if (fromQuery && fromQuery.trim()) {
+        candidate = fromQuery.trim();
+      }
+    } catch (_) {
+      // Ignore malformed search string
+    }
+
+    if (!candidate && typeof hashStr === 'string' && hashStr) {
+      const cleanedHash = hashStr.replace(/^#/, '').replace(/^\?/, '');
+      try {
+        const hashParams = new URLSearchParams(cleanedHash);
+        const fromHash = hashParams.get('sim');
+        if (fromHash && fromHash.trim()) {
+          candidate = fromHash.trim();
+        }
+      } catch (_) {
+        const m = cleanedHash.match(/(?:^|&)sim=([^&]+)/);
+        if (m && m[1]) {
+          candidate = decodeURIComponent(m[1]).trim();
+        }
+      }
+    }
+
+    if (!candidate) return null;
+    const exists = list.some(item => item && item.id === candidate);
+    return exists ? candidate : null;
+  }
+
+  window.resolveDeepLinkSimId = resolveDeepLinkSimId;
+
+  function syncUrlSimParam(simId) {
+    if (typeof window.history === 'undefined' || typeof window.history.replaceState !== 'function') {
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      if (simId) {
+        url.searchParams.set('sim', simId);
+      } else {
+        url.searchParams.delete('sim');
+      }
+      if (url.hash && /^#(?:\?)?(?:.*&)?sim=/.test(url.hash)) {
+        url.hash = '';
+      }
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch (_) {
+      // Ignore SecurityError when running from restricted file:// contexts
+    }
+  }
+
+  function loadInitialLang() {
+    try {
+      const stored = window.localStorage && window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (stored === 'en' || stored === 'zh') return stored;
+    } catch (_) {
+      // Ignore storage access restrictions
+    }
+    const docLang = (document.documentElement && document.documentElement.lang || '').toLowerCase();
+    return docLang.startsWith('en') ? 'en' : 'zh';
+  }
+
+  let currentLang = loadInitialLang();
   let activeSimId = null;
   let activeSimDef = null;
   let simState = {};
@@ -23455,15 +24215,121 @@ window.PHET_CATALOG = [
   let rafId = null;
   let lastTimestamp = 0;
   let pointerDown = false;
+  let deepLinkBootstrapped = false;
 
   const overlayEl = document.getElementById('workspace-overlay');
   const canvas = document.getElementById('sim-canvas');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas ? canvas.getContext('2d') : null;
   const controlsContainer = document.getElementById('sim-controls-container');
   const readoutsContainer = document.getElementById('sim-readouts-strip');
   const modeTabsContainer = document.getElementById('ws-mode-tabs');
+  const playPauseBtn = document.getElementById('btn-play-pause');
+  const stepBtn = document.getElementById('btn-step');
+  const resetBtn = document.getElementById('btn-reset');
+  const gridEl = document.getElementById('sim-grid');
+  const searchInput = document.getElementById('sim-search-input');
+  const langToggleBtn = document.getElementById('lang-toggle-btn');
+
+  function getT() {
+    return SHELL_I18N[currentLang] || SHELL_I18N.zh;
+  }
+
+  function updatePlayPauseLabel() {
+    if (!playPauseBtn) return;
+    const t = getT();
+    playPauseBtn.textContent = isPlaying ? t.pauseBtn : t.playBtn;
+    playPauseBtn.classList.toggle('paused', !isPlaying);
+  }
+
+  function updateActiveSimTitles() {
+    if (!activeSimId || !Array.isArray(window.PHET_CATALOG)) return;
+    const meta = window.PHET_CATALOG.find(item => item.id === activeSimId);
+    if (!meta) return;
+    const t = getT();
+    const catLabel = t.categories[meta.category] || meta.categoryLabel;
+    const titlePrimaryEl = document.getElementById('ws-title-zh');
+    const titleSecondaryEl = document.getElementById('ws-title-en');
+    if (currentLang === 'en') {
+      if (titlePrimaryEl) titlePrimaryEl.textContent = `${meta.num}. ${meta.nameEn}`;
+      if (titleSecondaryEl) titleSecondaryEl.textContent = `${meta.nameZh} · ${catLabel}`;
+    } else {
+      if (titlePrimaryEl) titlePrimaryEl.textContent = `${meta.num}. ${meta.nameZh}`;
+      if (titleSecondaryEl) titleSecondaryEl.textContent = `${meta.nameEn} · ${catLabel}`;
+    }
+  }
+
+  function applyShellLanguage(lang, persist) {
+    currentLang = lang === 'en' ? 'en' : 'zh';
+    const t = getT();
+
+    if (document.documentElement) {
+      document.documentElement.lang = t.htmlLang;
+    }
+    document.title = t.pageTitle;
+
+    if (persist) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        }
+      } catch (_) {
+        // Ignore storage write errors
+      }
+    }
+
+    const headingEl = document.getElementById('brand-heading-text');
+    const badgeEl = document.getElementById('brand-badge-text');
+    const subPrefixEl = document.getElementById('brand-subtitle-prefix');
+    if (headingEl) headingEl.textContent = t.brandHeading;
+    if (badgeEl) badgeEl.textContent = t.brandBadge;
+    if (subPrefixEl) subPrefixEl.textContent = t.brandSubtitlePrefix;
+    if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute('data-lang', currentLang);
+      Array.from(langToggleBtn.querySelectorAll('.lang-opt')).forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === currentLang);
+      });
+    }
+
+    Array.from(document.querySelectorAll('.cat-btn')).forEach(btn => {
+      const cat = btn.getAttribute('data-cat');
+      const labelEl = btn.querySelector('.cat-label');
+      if (labelEl && t.categories[cat]) {
+        labelEl.textContent = t.categories[cat];
+      }
+    });
+
+    const totalSims = Array.isArray(window.PHET_CATALOG) ? window.PHET_CATALOG.length : 42;
+    const backBtn = document.getElementById('ws-back-btn');
+    const prevBtn = document.getElementById('ws-prev-btn');
+    const nextBtn = document.getElementById('ws-next-btn');
+    const phetLink = document.getElementById('ws-phet-link');
+    const ctrlTitle = document.getElementById('panel-controls-title');
+    const ctrlSub = document.getElementById('panel-controls-sub');
+    const formulaTitle = document.getElementById('panel-formula-title');
+
+    if (backBtn) backBtn.textContent = t.backBtn(totalSims);
+    if (prevBtn) prevBtn.textContent = t.prevBtn;
+    if (nextBtn) nextBtn.textContent = t.nextBtn;
+    if (phetLink) phetLink.textContent = t.phetLink;
+    if (stepBtn) stepBtn.textContent = t.stepBtn;
+    if (resetBtn) resetBtn.textContent = t.resetBtn;
+    if (ctrlTitle) ctrlTitle.textContent = t.panelControlsTitle;
+    if (ctrlSub) ctrlSub.textContent = t.panelControlsSub;
+    if (formulaTitle) formulaTitle.textContent = t.panelFormulaTitle;
+
+    updatePlayPauseLabel();
+    updateActiveSimTitles();
+    renderCatalog();
+  }
+
+  window.setPhETLanguage = function(lang) {
+    applyShellLanguage(lang, true);
+  };
 
   function setupCanvasDPR() {
+    if (!canvas || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== LOGICAL_WIDTH * dpr || canvas.height !== LOGICAL_HEIGHT * dpr) {
       canvas.width = LOGICAL_WIDTH * dpr;
@@ -23556,6 +24422,7 @@ window.PHET_CATALOG = [
   }
 
   function buildModeTabs() {
+    if (!modeTabsContainer) return;
     modeTabsContainer.innerHTML = '';
     if (!activeSimDef || !Array.isArray(activeSimDef.modes) || activeSimDef.modes.length === 0) {
       return;
@@ -23583,6 +24450,7 @@ window.PHET_CATALOG = [
   }
 
   function buildControlsUI() {
+    if (!controlsContainer) return;
     controlsContainer.innerHTML = '';
     if (!activeSimDef) return;
     const controls = typeof activeSimDef.getControls === 'function'
@@ -23696,7 +24564,7 @@ window.PHET_CATALOG = [
   }
 
   function renderReadouts() {
-    if (!activeSimDef) return;
+    if (!activeSimDef || !readoutsContainer) return;
     let items = [];
     if (typeof activeSimDef.getReadouts === 'function') {
       items = activeSimDef.getReadouts(simState, engineApi) || [];
@@ -23717,7 +24585,7 @@ window.PHET_CATALOG = [
   }
 
   function drawSimulation() {
-    if (!activeSimDef) return;
+    if (!activeSimDef || !ctx) return;
     setupCanvasDPR();
     ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
     const renderFn = activeSimDef.render || activeSimDef.draw;
@@ -23764,22 +24632,24 @@ window.PHET_CATALOG = [
     renderReadouts();
   }
 
-  canvas.addEventListener('pointerdown', (e) => {
-    if (!activeSimDef) return;
-    pointerDown = true;
-    const { x, y } = getLogicalCoords(e);
-    if (typeof activeSimDef.onPointerDown === 'function') {
-      activeSimDef.onPointerDown(x, y, simState, engineApi, e);
-    }
-  });
+  if (canvas) {
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!activeSimDef) return;
+      pointerDown = true;
+      const { x, y } = getLogicalCoords(e);
+      if (typeof activeSimDef.onPointerDown === 'function') {
+        activeSimDef.onPointerDown(x, y, simState, engineApi, e);
+      }
+    });
 
-  canvas.addEventListener('pointermove', (e) => {
-    if (!activeSimDef) return;
-    const { x, y } = getLogicalCoords(e);
-    if (typeof activeSimDef.onPointerMove === 'function') {
-      activeSimDef.onPointerMove(x, y, simState, engineApi, e, pointerDown);
-    }
-  });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!activeSimDef) return;
+      const { x, y } = getLogicalCoords(e);
+      if (typeof activeSimDef.onPointerMove === 'function') {
+        activeSimDef.onPointerMove(x, y, simState, engineApi, e, pointerDown);
+      }
+    });
+  }
 
   window.addEventListener('pointerup', (e) => {
     if (!activeSimDef || !pointerDown) return;
@@ -23790,28 +24660,28 @@ window.PHET_CATALOG = [
     }
   });
 
-  const playPauseBtn = document.getElementById('btn-play-pause');
-  const stepBtn = document.getElementById('btn-step');
-  const resetBtn = document.getElementById('btn-reset');
+  if (playPauseBtn) {
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      updatePlayPauseLabel();
+    });
+  }
 
-  playPauseBtn.addEventListener('click', () => {
-    isPlaying = !isPlaying;
-    playPauseBtn.textContent = isPlaying ? '⏸ 暂停' : '▶ 播放';
-    playPauseBtn.classList.toggle('paused', !isPlaying);
-  });
+  if (stepBtn) {
+    stepBtn.addEventListener('click', () => {
+      isPlaying = false;
+      updatePlayPauseLabel();
+      stepSimulation(1 / 60);
+      drawSimulation();
+      renderReadouts();
+    });
+  }
 
-  stepBtn.addEventListener('click', () => {
-    isPlaying = false;
-    playPauseBtn.textContent = '▶ 播放';
-    playPauseBtn.classList.add('paused');
-    stepSimulation(1 / 60);
-    drawSimulation();
-    renderReadouts();
-  });
-
-  resetBtn.addEventListener('click', () => {
-    resetCurrentSim();
-  });
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      resetCurrentSim();
+    });
+  }
 
   window.openSimulation = function(simId) {
     const meta = window.PHET_CATALOG.find(item => item.id === simId);
@@ -23824,22 +24694,24 @@ window.PHET_CATALOG = [
     activeSimId = simId;
     activeSimDef = def;
     isPlaying = true;
-    playPauseBtn.textContent = '⏸ 暂停';
-    playPauseBtn.classList.remove('paused');
+    updatePlayPauseLabel();
+    updateActiveSimTitles();
 
-    document.getElementById('ws-title-zh').textContent = `${meta.num}. ${meta.nameZh}`;
-    document.getElementById('ws-title-en').textContent = `${meta.nameEn} · ${meta.categoryLabel}`;
-    document.getElementById('ws-phet-link').href = meta.url;
-    document.getElementById('ws-formula-box').textContent = meta.formula;
-    document.getElementById('ws-summary-box').textContent = def.description || meta.summary;
+    const phetLinkEl = document.getElementById('ws-phet-link');
+    const formulaBoxEl = document.getElementById('ws-formula-box');
+    const summaryBoxEl = document.getElementById('ws-summary-box');
+    if (phetLinkEl) phetLinkEl.href = meta.url;
+    if (formulaBoxEl) formulaBoxEl.textContent = meta.formula;
+    if (summaryBoxEl) summaryBoxEl.textContent = def.description || meta.summary;
 
     initSimState(def, false);
     buildModeTabs();
     buildControlsUI();
     renderReadouts();
 
-    overlayEl.classList.add('open');
+    if (overlayEl) overlayEl.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncUrlSimParam(simId);
     startLoop();
   };
 
@@ -23847,46 +24719,101 @@ window.PHET_CATALOG = [
     stopLoop();
     activeSimId = null;
     activeSimDef = null;
-    overlayEl.classList.remove('open');
+    if (overlayEl) overlayEl.classList.remove('open');
     document.body.style.overflow = '';
+    syncUrlSimParam(null);
   };
 
-  document.getElementById('ws-back-btn').addEventListener('click', window.closeSimulation);
+  const backBtnEl = document.getElementById('ws-back-btn');
+  if (backBtnEl) {
+    backBtnEl.addEventListener('click', window.closeSimulation);
+  }
 
-  document.getElementById('ws-prev-btn').addEventListener('click', () => {
-    if (!activeSimId) return;
-    const idx = window.PHET_CATALOG.findIndex(s => s.id === activeSimId);
-    const prevIdx = (idx - 1 + window.PHET_CATALOG.length) % window.PHET_CATALOG.length;
-    window.openSimulation(window.PHET_CATALOG[prevIdx].id);
-  });
+  const prevBtnEl = document.getElementById('ws-prev-btn');
+  if (prevBtnEl) {
+    prevBtnEl.addEventListener('click', () => {
+      if (!activeSimId) return;
+      const idx = window.PHET_CATALOG.findIndex(s => s.id === activeSimId);
+      const prevIdx = (idx - 1 + window.PHET_CATALOG.length) % window.PHET_CATALOG.length;
+      window.openSimulation(window.PHET_CATALOG[prevIdx].id);
+    });
+  }
 
-  document.getElementById('ws-next-btn').addEventListener('click', () => {
-    if (!activeSimId) return;
-    const idx = window.PHET_CATALOG.findIndex(s => s.id === activeSimId);
-    const nextIdx = (idx + 1) % window.PHET_CATALOG.length;
-    window.openSimulation(window.PHET_CATALOG[nextIdx].id);
-  });
+  const nextBtnEl = document.getElementById('ws-next-btn');
+  if (nextBtnEl) {
+    nextBtnEl.addEventListener('click', () => {
+      if (!activeSimId) return;
+      const idx = window.PHET_CATALOG.findIndex(s => s.id === activeSimId);
+      const nextIdx = (idx + 1) % window.PHET_CATALOG.length;
+      window.openSimulation(window.PHET_CATALOG[nextIdx].id);
+    });
+  }
 
-  const gridEl = document.getElementById('sim-grid');
-  const searchInput = document.getElementById('sim-search-input');
+  const themeButtons = Array.from(document.querySelectorAll('[data-theme-choice]'));
+  const availableThemes = ['lab', 'paper', 'observatory'];
   let activeCategory = 'all';
 
+  function setTheme(theme, persist = true) {
+    const selectedTheme = availableThemes.includes(theme) ? theme : 'lab';
+    if (document.documentElement && document.documentElement.dataset) {
+      document.documentElement.dataset.theme = selectedTheme;
+    }
+    themeButtons.forEach(button => {
+      const isActive = button.dataset.themeChoice === selectedTheme;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+    if (persist) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem('phet-chemistry-theme', selectedTheme);
+        }
+      } catch (error) {
+        // Keep the selected theme active for this session when storage is unavailable.
+      }
+    }
+  }
+
+  let savedTheme = 'lab';
+  try {
+    savedTheme = (window.localStorage && window.localStorage.getItem('phet-chemistry-theme')) || 'lab';
+  } catch (error) {
+    // Use the default theme when storage is unavailable.
+  }
+  setTheme(savedTheme, false);
+  themeButtons.forEach(button => {
+    button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+  });
+
   function renderCatalog() {
-    const q = (searchInput.value || '').trim().toLowerCase();
+    if (!gridEl || !Array.isArray(window.PHET_CATALOG)) return;
+    const t = getT();
+    const q = (searchInput && searchInput.value || '').trim().toLowerCase();
     const filtered = window.PHET_CATALOG.filter(item => {
       const matchCat = activeCategory === 'all' || item.category === activeCategory;
       const matchQ = !q ||
         item.nameZh.toLowerCase().includes(q) ||
         item.nameEn.toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q) ||
-        item.formula.toLowerCase().includes(q);
+        item.formula.toLowerCase().includes(q) ||
+        item.id.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
 
-    document.getElementById('visible-sim-count').textContent = `显示 ${filtered.length} / ${window.PHET_CATALOG.length} 个化学仿真实验`;
+    const visibleCountEl = document.getElementById('visible-sim-count');
+    if (visibleCountEl) {
+      visibleCountEl.textContent = t.visibleCount(filtered.length, window.PHET_CATALOG.length);
+    }
 
-    gridEl.innerHTML = filtered.map(item => `
-      <article class="sim-card" data-sim-id="${item.id}" onclick="window.openSimulation('${item.id}')">
+    gridEl.innerHTML = filtered.map(item => {
+      const primaryTitle = currentLang === 'en' ? item.nameEn : item.nameZh;
+      const secondaryTitle = currentLang === 'en' ? item.nameZh : item.nameEn;
+      const catTag = t.categories[item.category] || item.categoryLabel;
+      const ariaLabel = currentLang === 'en'
+        ? `Open simulation: ${item.nameEn}, ${item.nameZh}`
+        : `打开实验：${item.nameZh}，${item.nameEn}`;
+      return `
+      <article class="sim-card" data-sim-id="${item.id}" tabindex="0" role="button" aria-label="${ariaLabel}" onclick="window.openSimulation('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openSimulation('${item.id}')}">
         <div>
           <div class="sim-card-top">
             <span class="sim-num">#${String(item.num).padStart(2, '0')}</span>
@@ -23895,17 +24822,18 @@ window.PHET_CATALOG = [
               <span class="sim-badge">${item.grade}</span>
             </div>
           </div>
-          <div class="sim-title-zh">${item.nameZh}</div>
-          <div class="sim-title-en">${item.nameEn}</div>
+          <div class="sim-title-zh">${primaryTitle}</div>
+          <div class="sim-title-en">${secondaryTitle}</div>
           <div class="sim-formula-box" title="${item.formula}">${item.formula}</div>
           <p class="sim-summary">${item.summary}</p>
         </div>
         <div class="sim-card-footer">
-          <span class="sim-cat-tag">${item.categoryLabel}</span>
-          <span class="sim-launch-btn" onclick="event.stopPropagation(); window.openSimulation('${item.id}')">进入实验 →</span>
+          <span class="sim-cat-tag">${catTag}</span>
+          <span class="sim-launch-btn" onclick="event.stopPropagation(); window.openSimulation('${item.id}')">${t.launchBtn}</span>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
   }
 
   Array.from(document.querySelectorAll('.cat-btn')).forEach(btn => {
@@ -23917,12 +24845,34 @@ window.PHET_CATALOG = [
     });
   });
 
-  searchInput.addEventListener('input', renderCatalog);
+  if (searchInput) {
+    searchInput.addEventListener('input', renderCatalog);
+  }
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      applyShellLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
+    });
+  }
+
+  function bootstrapDeepLink() {
+    if (deepLinkBootstrapped) return;
+    deepLinkBootstrapped = true;
+    const targetSimId = resolveDeepLinkSimId(window.location.search, window.location.hash, window.PHET_CATALOG);
+    if (targetSimId) {
+      window.openSimulation(targetSimId);
+    }
+  }
 
   window.addEventListener('DOMContentLoaded', () => {
-    renderCatalog();
+    applyShellLanguage(currentLang, false);
+    bootstrapDeepLink();
   });
-  renderCatalog();
+
+  applyShellLanguage(currentLang, false);
+  if (document.readyState !== 'loading') {
+    bootstrapDeepLink();
+  }
 })();
 
 </script>

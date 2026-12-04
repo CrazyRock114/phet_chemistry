@@ -122,3 +122,138 @@ test('PhET Chemistry - DEFECT-PHET-NAV-ZINDEX-COLLISION Vaccine Assertion', () =
     `phet_chemistry_all_42_sims.html .workspace-overlay z-index must be >= 100000 (found ${htmlMatch[1]})`
   );
 });
+
+test('PhET Chemistry - All 42 Simulations Registered in Simulation Registry', () => {
+  const mockWindow = {
+    PHET_REGISTRY: {},
+    SIM_REGISTRY: {},
+    __PHET_SIMS__: {},
+    __registeredSims: {},
+    registerSim(id, impl) {
+      this.PHET_REGISTRY[id] = impl;
+    }
+  };
+
+  const orderedFiles = [
+    'js/catalog.js',
+    'js/sims_atomic.js',
+    'js/sims_molecules.js',
+    'js/sims_reactions_states1.js',
+    'js/sims_states2_solutions1.js',
+    'js/sims_solutions2_electrowave.js',
+    'js/sims_quantum.js'
+  ];
+
+  for (const relPath of orderedFiles) {
+    const code = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
+    new Function('window', code)(mockWindow);
+  }
+
+  const registry = {
+    ...mockWindow.__registeredSims,
+    ...mockWindow.__PHET_SIMS__,
+    ...mockWindow.SIM_REGISTRY,
+    ...mockWindow.PHET_REGISTRY
+  };
+
+  const missing = [];
+  const invalidRender = [];
+  for (const sim of mockWindow.PHET_CATALOG) {
+    const impl = registry[sim.id];
+    if (!impl || typeof impl !== 'object') {
+      missing.push(sim.id);
+      continue;
+    }
+    if (typeof impl.render !== 'function' && typeof impl.draw !== 'function') {
+      invalidRender.push(sim.id);
+    }
+  }
+
+  assert.deepEqual(missing, [], `Missing simulation implementations in registry: ${missing.join(', ')}`);
+  assert.deepEqual(invalidRender, [], `Simulations missing render/draw function: ${invalidRender.join(', ')}`);
+});
+
+test('PhET Chemistry - URL Deep-Link Resolution (?sim= / #sim=) & History Sync', () => {
+  const catalogCode = fs.readFileSync(path.join(rootDir, 'js/catalog.js'), 'utf8');
+  const catWin = { PHET_REGISTRY: {}, registerSim: () => {} };
+  new Function('window', catalogCode)(catWin);
+  const catalog = catWin.PHET_CATALOG;
+
+  const engineCode = fs.readFileSync(path.join(rootDir, 'js/engine.js'), 'utf8');
+  assert.ok(
+    engineCode.includes('new URLSearchParams') && engineCode.includes(".get('sim')"),
+    'engine.js must parse ?sim= via URLSearchParams'
+  );
+  assert.ok(
+    engineCode.includes('history.replaceState'),
+    'engine.js must synchronize URL state using history.replaceState'
+  );
+
+  const noop = () => {};
+  const mockEl = {
+    style: {},
+    classList: { add: noop, remove: noop, toggle: noop },
+    addEventListener: noop,
+    setAttribute: noop,
+    getAttribute: () => '',
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getContext: () => ({ setTransform: noop, clearRect: noop, save: noop, restore: noop }),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 900, height: 540 })
+  };
+  const mockDocument = {
+    documentElement: { lang: 'zh-CN' },
+    body: { style: {} },
+    title: '',
+    readyState: 'loading',
+    getElementById: () => mockEl,
+    querySelectorAll: () => [],
+    createElement: () => ({ ...mockEl, appendChild: noop })
+  };
+  const mockWindow = {
+    PHET_CATALOG: catalog,
+    PHET_REGISTRY: {},
+    location: { href: 'https://phet.igcse.xyz/', search: '', hash: '' },
+    history: { replaceState: noop },
+    localStorage: { getItem: () => null, setItem: noop },
+    addEventListener: noop
+  };
+
+  new Function('window', 'document', 'URLSearchParams', 'URL', engineCode)(
+    mockWindow,
+    mockDocument,
+    URLSearchParams,
+    URL
+  );
+
+  assert.equal(typeof mockWindow.resolveDeepLinkSimId, 'function', 'resolveDeepLinkSimId must be exposed on window');
+  assert.equal(mockWindow.resolveDeepLinkSimId('?sim=build-an-atom', '', catalog), 'build-an-atom');
+  assert.equal(mockWindow.resolveDeepLinkSimId('?utm=nav&sim=band-structure', '', catalog), 'band-structure');
+  assert.equal(mockWindow.resolveDeepLinkSimId('', '#sim=ph-scale', catalog), 'ph-scale');
+  assert.equal(mockWindow.resolveDeepLinkSimId('?sim=does-not-exist', '', catalog), null);
+  assert.equal(mockWindow.resolveDeepLinkSimId('', '', catalog), null);
+});
+
+test('PhET Chemistry - Engine Core Invariants (DPR, Clamped dt, rAF Cleanup) & Bilingual Shell', () => {
+  const engineCode = fs.readFileSync(path.join(rootDir, 'js/engine.js'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const allSimsHtml = fs.readFileSync(path.join(rootDir, 'phet_chemistry_all_42_sims.html'), 'utf8');
+
+  assert.ok(engineCode.includes('setupCanvasDPR'), 'engine.js must preserve setupCanvasDPR');
+  assert.ok(engineCode.includes('cancelAnimationFrame(rafId)'), 'engine.js must preserve cancelAnimationFrame(rafId)');
+  assert.ok(engineCode.includes('Math.min(0.05, rawDt)'), 'engine.js must preserve clamped dt');
+  assert.ok(engineCode.includes('document.documentElement.lang'), 'engine.js must sync document.documentElement.lang');
+  assert.ok(engineCode.includes('localStorage'), 'engine.js must persist language in localStorage');
+  assert.ok(indexHtml.includes('id="lang-toggle-btn"'), 'index.html must include #lang-toggle-btn');
+  assert.ok(allSimsHtml.includes('id="lang-toggle-btn"'), 'phet_chemistry_all_42_sims.html must include #lang-toggle-btn');
+});
+
+test('PhET Chemistry - SEO Metadata & LearningResource JSON-LD in index.html', () => {
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('name="description"'), 'index.html must include meta description');
+  assert.ok(indexHtml.includes('property="og:title"'), 'index.html must include og:title');
+  assert.ok(indexHtml.includes('property="og:description"'), 'index.html must include og:description');
+  assert.ok(indexHtml.includes('property="og:url"'), 'index.html must include og:url');
+  assert.ok(indexHtml.includes('application/ld+json'), 'index.html must include JSON-LD script');
+  assert.ok(indexHtml.includes('"@type": "LearningResource"'), 'index.html JSON-LD must declare LearningResource');
+});

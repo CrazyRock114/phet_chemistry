@@ -197,6 +197,41 @@ body {
   pointer-events: none;
 }
 
+.lang-toggle-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.lang-toggle-btn .lang-opt {
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.lang-toggle-btn .lang-opt.active {
+  color: var(--accent-blue);
+}
+
+.lang-toggle-btn .lang-sep {
+  color: var(--border-color);
+}
+
 .filter-bar {
   max-width: 1440px;
   margin: 20px auto 10px;
